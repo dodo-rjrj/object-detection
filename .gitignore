@@ -1,2 +1,14 @@
-.venv
-.vscode
+venv311/
+__pycache__/
+*.pyc
+
+*.pt
+*.h5
+*.keras
+
+.streamlit/
+
+.vscode/
+.DS_Store
+Thumbs.db
+
