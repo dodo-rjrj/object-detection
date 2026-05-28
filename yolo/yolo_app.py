@@ -5,7 +5,7 @@ import cv2
 # LOAD YOLO MODEL
 # =========================
 
-model = YOLO("yolov8n.pt")
+model = YOLO("yolo/yolov8n.pt")
 
 # =========================
 # OPEN WEBCAM
