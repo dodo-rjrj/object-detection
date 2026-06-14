@@ -5,18 +5,11 @@ from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from tensorflow.keras import layers, models
 from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping
 
-# =========================
-# CONFIG
-# =========================
 
 IMG_SIZE = 224
 BATCH = 32
 EPOCHS = 20
 DATA_DIR = "dataset"
-
-# =========================
-# DATA GENERATOR
-# =========================
 
 datagen = ImageDataGenerator(
     preprocessing_function=preprocess_input,
@@ -26,10 +19,6 @@ datagen = ImageDataGenerator(
     horizontal_flip=True
 )
 
-# =========================
-# TRAIN DATA
-# =========================
-
 train = datagen.flow_from_directory(
     DATA_DIR,
     target_size=(IMG_SIZE, IMG_SIZE),
@@ -37,9 +26,6 @@ train = datagen.flow_from_directory(
     subset="training"
 )
 
-# =========================
-# VALIDATION DATA
-# =========================
 
 val = datagen.flow_from_directory(
     DATA_DIR,
@@ -48,9 +34,6 @@ val = datagen.flow_from_directory(
     subset="validation"
 )
 
-# =========================
-# BASE MODEL
-# =========================
 
 base_model = MobileNetV2(
     weights='imagenet',
@@ -60,9 +43,7 @@ base_model = MobileNetV2(
 
 base_model.trainable = False
 
-# =========================
-# FINAL MODEL
-# =========================
+
 
 model = models.Sequential([
 
@@ -77,19 +58,13 @@ model = models.Sequential([
     layers.Dense(train.num_classes, activation='softmax')
 ])
 
-# =========================
-# COMPILE
-# =========================
-
 model.compile(
     optimizer='adam',
     loss='categorical_crossentropy',
     metrics=['accuracy']
 )
 
-# =========================
-# CALLBACKS
-# =========================
+
 
 checkpoint = ModelCheckpoint(
     "model.h5",
@@ -104,10 +79,6 @@ early_stop = EarlyStopping(
     restore_best_weights=True
 )
 
-# =========================
-# TRAIN
-# =========================
-
 model.fit(
     train,
     validation_data=val,
@@ -115,9 +86,6 @@ model.fit(
     callbacks=[checkpoint, early_stop]
 )
 
-# =========================
-# SAVE
-# =========================
 
 model.save("model.h5")
 
