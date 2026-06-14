@@ -6,10 +6,12 @@ Ce projet consiste en la réalisation d’un système intelligent de reconnaissa
 
 L’objectif principal est de comparer deux approches différentes :
 
-1. Une approche manuelle basée sur CNN et MobileNetV2
-2. Une approche moderne basée sur YOLOv8
+Une approche basée sur les réseaux de neurones convolutifs (CNN) utilisant MobileNetV2.
+Une approche moderne de détection d’objets utilisant YOLOv8.
 
-Le projet a été développé avec Python, TensorFlow, OpenCV, Streamlit et Ultralytics YOLO.
+Le projet a été développé à l’aide de Python, TensorFlow, OpenCV, Streamlit et Ultralytics YOLO.
+
+Ce travail a été réalisé dans le cadre du module Traitement d’Image sous l’encadrement de M. Lachkar Abdelmounaïm, à l’École Nationale des Sciences Appliquées de Tanger (ENSA Tanger).
 
 ---
 
