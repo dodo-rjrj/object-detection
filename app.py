@@ -6,10 +6,6 @@ from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from PIL import Image
 import time
 
-# =========================
-# CONFIG
-# =========================
-
 IMG_SIZE = 224
 
 CLASSES = [
@@ -21,9 +17,7 @@ CLASSES = [
 
 CONFIDENCE_THRESHOLD = 70
 
-# =========================
-# PAGE CONFIG
-# =========================
+
 
 st.set_page_config(
     page_title="Object Detection — IA",
@@ -32,9 +26,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# =========================
-# CSS
-# =========================
+
 
 st.markdown("""
 <style>
@@ -408,18 +400,11 @@ hr { border-color: #1e3448 !important; }
 """, unsafe_allow_html=True)
 
 
-# =========================
-# LOAD MODEL
-# =========================
-
 @st.cache_resource
 def load_model():
     return tf.keras.models.load_model("model.h5")
 
 
-# =========================
-# PREDICT
-# =========================
 
 def predict(image, model):
     if image is None:
@@ -440,9 +425,7 @@ def get_top_predictions(pred, top=3):
     return [(CLASSES[i], round(float(pred[i]) * 100, 1)) for i in top_indices]
 
 
-# =========================
-# RENDER RESULT
-# =========================
+
 
 def render_result(label, conf, top_preds):
     conf_class = "conf-high" if conf >= 75 else "conf-mid" if conf >= 50 else "conf-low"
@@ -480,9 +463,6 @@ def render_result(label, conf, top_preds):
         st.warning("Confiance insuffisante — veuillez repositionner l'objet ou utiliser une image plus nette.")
 
 
-# =========================
-# HEADER
-# =========================
 
 st.markdown("""
 <div class="header-bar">
@@ -498,9 +478,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# =========================
-# INTRO
-# =========================
 
 st.markdown("""
 <div class="intro-section">
@@ -516,9 +493,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# =========================
-# STATS
-# =========================
 
 st.markdown("""
 <div class="stats-row">
@@ -541,9 +515,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# =========================
-# MODEL LOAD
-# =========================
 
 try:
     model = load_model()
@@ -552,9 +523,6 @@ except Exception as e:
     st.error(f"Erreur chargement modele : {e}")
     st.stop()
 
-# =========================
-# MODE
-# =========================
 
 st.markdown('<div class="section-label">Mode de detection</div>', unsafe_allow_html=True)
 
@@ -566,10 +534,6 @@ mode = st.radio(
 
 st.markdown("<hr>", unsafe_allow_html=True)
 
-# =========================
-# UPLOAD MODE
-# =========================
-
 if mode == "Upload image":
 
     st.markdown('<div class="section-label">Importer une image</div>', unsafe_allow_html=True)
@@ -579,7 +543,6 @@ if mode == "Upload image":
         type=["jpg", "jpeg", "png", "webp"],
         label_visibility="collapsed"
     )
-
     if uploaded:
         image = Image.open(uploaded).convert("RGB")
         img_array = np.array(image)
@@ -601,10 +564,6 @@ if mode == "Upload image":
 
         if reset_btn:
             st.rerun()
-
-# =========================
-# WEBCAM MODE
-# =========================
 
 elif mode == "Webcam live":
 
@@ -634,10 +593,6 @@ elif mode == "Webcam live":
         if retry_btn:
             st.rerun()
 
-# =========================
-# CLASSES
-# =========================
-
 tags = "".join([f'<span class="class-tag">{c}</span>' for c in CLASSES])
 st.markdown(f"""
 <div class="classes-wrap">
@@ -646,9 +601,6 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-# =========================
-# FOOTER
-# =========================
 
 st.markdown("""
 <div style="text-align:center; margin-top:4rem; padding-top:1.5rem; border-top:1px solid #1e3448;">
